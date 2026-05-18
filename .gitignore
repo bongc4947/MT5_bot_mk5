@@ -1,0 +1,52 @@
+# ── Python build/cache artifacts ───────────────────────────────
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# ── Test / tooling caches ──────────────────────────────────────
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# ── Virtual environments ───────────────────────────────────────
+.venv/
+venv/
+env/
+
+# ── Runtime output (generated when the system runs) ────────────
+logs/
+state/
+models/
+onnx_out/
+tmp_smoke/
+tmp_train/
+run_manifest.json
+backtest_report.json
+kill_switch.json
+events_*.jsonl
+*.log
+
+# ── Trained model files (too large for git; produced in cloud) ─
+*.onnx
+*.onnx.tmp
+*.tmp
+
+# ── Vendored third-party code with its own git history ─────────
+third_party/
+
+# ── OS / editor noise ──────────────────────────────────────────
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# ── Secrets — never commit ─────────────────────────────────────
+.env
+*.password
+.mt5_password.txt

@@ -1,0 +1,161 @@
+# cost_models.yaml — per-symbol cost calibration for the backtester.
+#
+# Calibration procedure (see docs/12_backtester_spec.md "Calibration"):
+#   1. Pull 90 days of mt5.history_deals_get() for the symbol.
+#   2. For each filled trade: realized_slippage = fill_price - signal_price at signal time.
+#   3. typical_spread  = median realized_slippage across (session × vol-bucket).
+#   4. impact_coef     = OLS slope of realized_slippage on lot.
+#   5. swap_*          = mt5.symbol_info(symbol).swap_long / swap_short.
+#   6. commission      = broker advertised round-trip commission per lot.
+#
+# Re-calibrate quarterly. Edit by hand only if you must override.
+#
+# Units: typical_spread is in PRICE units (NOT pips). Example: EURUSD 1.2 pip = 0.00012.
+
+# === Forex majors (PRISM agent) ===========================================
+EURUSD:
+  typical_spread:               0.00012        # ~1.2 pip
+  spread_vol_mult:              1.5
+  impact_coef:                  0.000005
+  typical_lot:                  0.10
+  swap_long_per_lot_per_day:    0.0            # TODO: fill from broker
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+GBPUSD:
+  typical_spread:               0.00018
+  spread_vol_mult:              1.5
+  impact_coef:                  0.000007
+  typical_lot:                  0.10
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+USDJPY:
+  typical_spread:               0.012          # JPY pairs use 2-digit pips
+  spread_vol_mult:              1.5
+  impact_coef:                  0.0005
+  typical_lot:                  0.10
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+# === Metals (GNN agent) ===================================================
+GOLD:
+  typical_spread:               0.30           # XAUUSD ~30 cents
+  spread_vol_mult:              1.8
+  impact_coef:                  0.05
+  typical_lot:                  0.10
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+SILVER:
+  typical_spread:               0.025
+  spread_vol_mult:              1.8
+  impact_coef:                  0.005
+  typical_lot:                  0.50
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+PLATINUM:
+  typical_spread:               1.0
+  spread_vol_mult:              2.0
+  impact_coef:                  0.10
+  typical_lot:                  0.10
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+COPPER:
+  typical_spread:               0.0008
+  spread_vol_mult:              2.0
+  impact_coef:                  0.00005
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+# === Indices (APEX agent) =================================================
+US_500:
+  typical_spread:               0.5
+  spread_vol_mult:              2.0
+  impact_coef:                  0.05
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+NAS100:
+  typical_spread:               1.5
+  spread_vol_mult:              2.0
+  impact_coef:                  0.15
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+UK_100:
+  typical_spread:               1.0
+  spread_vol_mult:              2.0
+  impact_coef:                  0.10
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+# === Crypto / Energy (CE agent) ===========================================
+BTCUSD:
+  typical_spread:               20.0
+  spread_vol_mult:              2.5
+  impact_coef:                  5.0
+  typical_lot:                  0.01
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+ETHUSD:
+  typical_spread:               2.0
+  spread_vol_mult:              2.5
+  impact_coef:                  0.5
+  typical_lot:                  0.10
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+LTCUSD:
+  typical_spread:               0.20
+  spread_vol_mult:              2.5
+  impact_coef:                  0.05
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+CrudeOIL:
+  typical_spread:               0.04
+  spread_vol_mult:              2.0
+  impact_coef:                  0.005
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+BRENT_OIL:
+  typical_spread:               0.04
+  spread_vol_mult:              2.0
+  impact_coef:                  0.005
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
+
+NATURAL_GAS:
+  typical_spread:               0.005
+  spread_vol_mult:              2.5
+  impact_coef:                  0.0008
+  typical_lot:                  1.0
+  swap_long_per_lot_per_day:    0.0
+  swap_short_per_lot_per_day:   0.0
+  commission_per_lot:           0.0
